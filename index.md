@@ -5,7 +5,8 @@ title: Home
 
 <!--
   元件說明（新增內容時照抄即可）：
-  - 論文 / 文章：.feature（大卡片，左縮圖右文字）
+  - 論文：.feature（大卡片，左縮圖右文字）
+  - 文章 / 媒體報導：寫在 _data/news.yml，不另做卡片
   - 專案：.tile（兩欄磁磚，上縮圖下文字）
   - 學歷 / 經歷 / 教學：.tl-item，進行中的在日期後加 <span class="badge">Current</span>
   - 連結按鈕：<a class="pill"><i class="..."></i>文字</a>
@@ -23,7 +24,7 @@ title: Home
 
 <header class="hero">
   <div class="container hero-inner">
-    <!-- 照片在左；名字、簡介、按鈕、社群圖示在右，整塊與下方自介左緣對齊 -->
+    <!-- 照片在左；名字、簡介、按鈕、社群圖示在右，整塊與下方自介、卡片左緣對齊 -->
     <div class="hero-layout">
       <img class="hero-photo" src="{{ site.logo | relative_url }}" alt="Portrait of {{ site.title }}" width="176" height="176">
       <div class="hero-main">
@@ -40,10 +41,17 @@ title: Home
           </div>
           <ul class="hero-social">
             <li><a class="icon-btn" href="https://github.com/ouotingwei" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+            <li><a class="icon-btn" href="https://scholar.google.com/citations?user=725tKM8AAAAJ&amp;hl=zh-TW" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i></a></li>
             <li><a class="icon-btn" href="https://www.linkedin.com/in/tingweiouo/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
             <li><a class="icon-btn" href="https://www.youtube.com/@weiweiwei-2001" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
           </ul>
         </div>
+        <!-- 首屏精選論文：點了會捲到下方 Desc++ 的論文卡片 -->
+        <a class="hero-pub" href="#pub-descpp">
+          <span class="hero-pub-label"><span lang="en">Selected publication</span><span lang="zh-Hant">代表論文</span></span>
+          <span class="hero-pub-title">Desc++ · IEEE Access 2026</span>
+          <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+        </a>
       </div>
     </div>
   </div>
@@ -52,23 +60,22 @@ title: Home
 <!-- ===== 自我介紹 ===== -->
 <div class="container bio">
   <div lang="en">
-    <p>Hi! I’m Wade, a Master’s student in Robotics at <a href="https://www.nycu.edu.tw/nycu/en/index">National Yang Ming Chiao Tung University (NYCU)</a>, advised by <a href="https://robotics.nycu.edu.tw/tw/teachers/show.php?num=14&amp;page=2">Prof. Kuu-Young Young</a> in the Human and Machine Lab. I received my B.S. in Mechanical Engineering from NYCU in 2023. I have also worked as a Research Intern with the Self-Driving Car Team at the <a href="https://www.itri.org.tw/english/index.aspx">ITRI</a> Mechanical and Mechatronics Systems Research Laboratories (MMSL), supervised by <a href="https://sites.google.com/site/chiehchihbobwang/home?authuser=0">Prof. Chieh-Chih Wang</a> and Dr. Victor Lu.</p>
+    <p>Hi! I’m Wade, a Master’s student in Robotics at <a href="https://www.nycu.edu.tw/nycu/en/index">National Yang Ming Chiao Tung University (NYCU)</a>, advised by <a href="https://robotics.nycu.edu.tw/tw/teachers/show.php?num=14&amp;page=2">Prof. Kuu-Young Young</a> in the Human and Machine Lab. I received my B.S. in Mechanical Engineering from NYCU in 2023. I am currently a Research Intern with the Mapping Team of the Self-Driving Car Team at the <a href="https://www.itri.org.tw/english/index.aspx">ITRI</a> Mechanical and Mechatronics Systems Research Laboratories (MMSL).</p>
     <p>My research focuses on efficient and robust robot perception, particularly localization and mapping. I believe good research ideas often come from the corner cases that real-world deployment exposes, and that a system is only as useful as its ability to keep working when those cases occur.</p>
-    <p>I expect to graduate in February 2027 and am looking for PhD positions. Feel free to reach out!</p>
   </div>
   <div lang="zh-Hant">
-    <p>嗨！我是 Wade，目前就讀<a href="https://www.nycu.edu.tw/">國立陽明交通大學（NYCU）</a>機器人碩士學位學程，在人機實驗室（Human and Machine Lab）由<a href="https://robotics.nycu.edu.tw/tw/teachers/show.php?num=14&amp;page=2">楊谷洋教授</a>指導。我於 2023 年取得陽明交大機械工程學系學士學位，也曾在<a href="https://www.itri.org.tw/">工研院</a>機械與機電系統研究所（MMSL）的自駕車團隊擔任研究實習生，由<a href="https://sites.google.com/site/chiehchihbobwang/home?authuser=0">王傑智教授</a>與 Victor Lu 博士指導。</p>
+    <p>嗨！我是 Wade，目前就讀<a href="https://www.nycu.edu.tw/">國立陽明交通大學（NYCU）</a>機器人碩士學位學程，在人機實驗室（Human and Machine Lab）由<a href="https://robotics.nycu.edu.tw/tw/teachers/show.php?num=14&amp;page=2">楊谷洋教授</a>指導。我於 2023 年取得陽明交大機械工程學系學士學位，目前在<a href="https://www.itri.org.tw/">工研院</a>機械與機電系統研究所（MMSL）自駕車團隊的建圖組（Mapping Team）擔任研究實習生。</p>
     <p>我的研究聚焦於高效且穩健的機器人感知，特別是定位與建圖。我相信好的研究想法，往往來自實際部署時才會暴露出的極端情況；而一個系統真正的價值，在於這些情況發生時，它還能不能持續運作。</p>
-    <p>我預計於 2027 年 2 月畢業，目前正在尋找博士班機會，歡迎與我聯繫！</p>
   </div>
 </div>
 
-<!-- ===== News（內容來自 _data/news.yml） ===== -->
+<!-- ===== News（內容來自 _data/news.yml）=====
+     每頁顯示 3 則，超過時下方出現「較新／較舊」翻頁按鈕；每頁幾則改 data-per-page -->
 <section class="band band-gray" id="news">
   <div class="container">
     <h2 class="section-title"><span lang="en">News</span><span lang="zh-Hant">最新消息</span></h2>
-    <ol class="news">
-      {% for item in site.data.news limit:5 %}
+    <ol class="news" id="news-list" data-per-page="3">
+      {% for item in site.data.news %}
       {% if item.text_zh %}
         {% capture news_text %}<span lang="en">{{ item.text }}</span><span lang="zh-Hant">{{ item.text_zh }}</span>{% endcapture %}
       {% else %}
@@ -80,19 +87,60 @@ title: Home
       </li>
       {% endfor %}
     </ol>
+    <nav class="news-pager" aria-label="News pages" hidden>
+      <button class="news-pager-btn" type="button" data-dir="-1"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span lang="en">Newer</span><span lang="zh-Hant">較新</span></button>
+      <span class="news-pager-status" aria-live="polite"></span>
+      <button class="news-pager-btn" type="button" data-dir="1"><span lang="en">Older</span><span lang="zh-Hant">較舊</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    </nav>
   </div>
 </section>
 
-<!-- ===== Research ===== -->
-<section class="band" id="research">
+<!-- ===== News 翻頁 script ===== -->
+<script>
+  (function () {
+    var list = document.getElementById('news-list');
+    if (!list) return;
+    var items = Array.prototype.slice.call(list.children);
+    var per = parseInt(list.getAttribute('data-per-page'), 10) || 3;
+    var pages = Math.ceil(items.length / per);
+    if (pages < 2) return; // 不到一頁就不顯示翻頁
+
+    var pager = list.parentNode.querySelector('.news-pager');
+    var prev = pager.querySelector('[data-dir="-1"]');
+    var next = pager.querySelector('[data-dir="1"]');
+    var status = pager.querySelector('.news-pager-status');
+    var page = 0;
+
+    function show() {
+      items.forEach(function (li, i) {
+        li.hidden = Math.floor(i / per) !== page;
+      });
+      prev.disabled = page === 0;
+      next.disabled = page === pages - 1;
+      status.textContent = (page + 1) + ' / ' + pages;
+    }
+
+    pager.addEventListener('click', function (e) {
+      var btn = e.target.closest('.news-pager-btn');
+      if (!btn || btn.disabled) return;
+      page = Math.min(pages - 1, Math.max(0, page + parseInt(btn.getAttribute('data-dir'), 10)));
+      show();
+    });
+
+    pager.hidden = false;
+    show();
+  })();
+</script>
+
+<!-- ===== Publications ===== -->
+<section class="band" id="publications">
   <div class="container">
-    <h2 class="section-title"><span lang="en">Research</span><span lang="zh-Hant">研究</span></h2>
+    <h2 class="section-title"><span lang="en">Publications</span><span lang="zh-Hant">論文發表</span></h2>
 
-    <h3 class="subsection-title"><span lang="en">Publications</span><span lang="zh-Hant">論文發表</span></h3>
-
-    <!-- Desc++ -->
-    <article class="feature">
-      <div class="feature-media">
+    <!-- Desc++（id 給首屏「Selected publication」連結用） -->
+    <article class="feature" id="pub-descpp">
+      <!-- 影片很寬（約 2:1），用 media--contain 完整顯示，避免左右的 "Track Failed" 被裁掉 -->
+      <div class="feature-media media--contain">
         <video src="assets/video/descpp.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Desc++ demo"></video>
       </div>
       <div class="feature-body">
@@ -122,30 +170,13 @@ title: Home
         </div>
       </div>
     </article>
-
-    <h3 class="subsection-title"><span lang="en">Articles</span><span lang="zh-Hant">文章</span></h3>
-
-    <!-- Scientific American -->
-    <article class="feature">
-      <div class="feature-media">
-        <img src="assets/pic/ai_assistant.jpg" loading="lazy" alt="Scientific American article pages">
-      </div>
-      <div class="feature-body">
-        <h4 class="feature-title">Creating an AI Assistant for Industrial Robots</h4>
-        <p class="feature-authors">J.Y. Long, Yu Wang, <span class="me">Ting-Wei Ou</span>, and Kuu-Young Young</p>
-        <p class="feature-venue">Scientific American (Taiwan Edition), May 2024</p>
-        <div class="pills">
-          <a class="pill" href="https://www.scitw.cc/posts/AI-Robit" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-newspaper" aria-hidden="true"></i><span lang="en">Article</span><span lang="zh-Hant">閱讀文章</span></a>
-        </div>
-      </div>
-    </article>
   </div>
 </section>
 
 <!-- ===== Projects ===== -->
 <section class="band band-gray" id="projects">
   <div class="container">
-    <h2 class="section-title"><span lang="en">Side projects</span><span lang="zh-Hant">其他專案</span></h2>
+    <h2 class="section-title"><span lang="en">Projects</span><span lang="zh-Hant">專案</span></h2>
 
     <div class="tiles">
       <!-- map_lock -->
@@ -195,20 +226,6 @@ title: Home
             <a class="pill" href="https://github.com/ouotingwei/mavis_ros.git" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
             <a class="pill" href="https://www.youtube.com/watch?v=Ie2tCVeXMDU" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i>YouTube</a>
           </div>
-        </div>
-      </article>
-
-      <!-- PPO -->
-      <article class="tile">
-        <div class="tile-media">
-          <video src="assets/video/ppo.mp4" autoplay muted loop playsinline preload="metadata" aria-label="RL racing car demo"></video>
-        </div>
-        <div class="tile-body">
-          <h3 class="tile-title"><span lang="en">Reinforcement Learning-based FPV Racing Car</span><span lang="zh-Hant">以強化學習控制的 FPV 賽車</span></h3>
-          <p class="tile-desc">
-            <span lang="en">Implemented Proximal Policy Optimization (PPO) to learn an end-to-end control policy. The agent learns to navigate directly from raw image inputs.</span>
-            <span lang="zh-Hant">以近端策略最佳化（PPO）學習端到端的控制策略，讓代理人直接從原始影像輸入學會導航。</span>
-          </p>
         </div>
       </article>
 
@@ -298,7 +315,7 @@ title: Home
         <span class="tl-date">2026 – <span lang="en">Present</span><span lang="zh-Hant">至今</span> <span class="badge"><span lang="en">Current</span><span lang="zh-Hant">目前</span></span></span>
         <div class="tl-body">
           <span class="tl-org"><span lang="en">Industrial Technology Research Institute (ITRI) – MMSL</span><span lang="zh-Hant">工業技術研究院（ITRI）機械與機電系統研究所</span></span>
-          <span class="tl-role"><span lang="en">Intern</span><span lang="zh-Hant">實習生</span></span>
+          <span class="tl-role"><span lang="en">Research Intern, Mapping Team (Self-Driving Car Team)</span><span lang="zh-Hant">研究實習生，自駕車團隊建圖組</span></span>
           <span class="tl-desc"><span lang="en">Integrating learning-based point cloud registration into a production HD mapping pipeline to improve robustness over classical scan matching in challenging environments.</span><span lang="zh-Hant">將基於學習的點雲對位方法整合進實際運作中的高精地圖建置流程，在困難環境中取得比傳統掃描匹配更好的穩健性。</span></span>
         </div>
       </div>
@@ -383,12 +400,12 @@ title: Home
   </div>
 </section>
 
-<!-- ===== More：Daily papers + 台灣時間 + 足跡地圖 + 光達里程計 ===== -->
+<!-- ===== More：Daily papers + 足跡地圖 + 光達里程計 ===== -->
 <section class="band band-gray" id="more">
   <div class="container">
     <h2 class="section-title"><span lang="en">More</span><span lang="zh-Hant">更多</span></h2>
     <div class="more-grid">
-      <!-- 左欄：Daily arXiv + 台灣時間（包成一欄，右邊地圖不受影響） -->
+      <!-- 左欄：Daily arXiv（包成一欄，右邊地圖不受影響） -->
       <div class="more-col">
         <div class="card card-link">
           <span class="card-icon"><i class="fa-solid fa-newspaper" aria-hidden="true"></i></span>
@@ -398,16 +415,6 @@ title: Home
             <span lang="zh-Hant">每天整理 arXiv 上最新的機器人、SLAM 與電腦視覺論文摘要。</span>
           </p>
           <a class="btn btn-secondary btn-sm" href="https://ouotingwei.github.io/daily-arXiv-ai-enhanced/" target="_blank" rel="noopener noreferrer"><span lang="en">Open the digest</span><span lang="zh-Hant">開啟摘要</span></a>
-        </div>
-
-        <!-- 台灣時間時鐘：狀態文字可在頁尾 script 的 statusFor() 修改 -->
-        <div class="card card-clock" id="tw-clock">
-          <span class="card-icon"><i class="fa-solid fa-clock" aria-hidden="true"></i></span>
-          <h3 class="card-title"><span lang="en">My local time</span><span lang="zh-Hant">我的當地時間</span></h3>
-          <p class="clock-time"><span class="clock-hm">--:--</span><span class="clock-s">:--</span></p>
-          <p class="clock-date">Hsinchu, Taiwan · UTC+8</p>
-          <p class="clock-status"><span class="clock-dot" aria-hidden="true"></span><span class="clock-status-text">&nbsp;</span></p>
-          <p class="clock-diff">&nbsp;</p>
         </div>
       </div>
       <div class="card card-map">
@@ -460,74 +467,3 @@ title: Home
     </div>
   </div>
 </section>
-
-<!-- ===== 台灣時間時鐘 script ===== -->
-<script>
-  (function () {
-    var card = document.getElementById('tw-clock');
-    if (!card) return;
-    var root = document.documentElement;
-    var hmEl = card.querySelector('.clock-hm');
-    var sEl = card.querySelector('.clock-s');
-    var dateEl = card.querySelector('.clock-date');
-    var statusEl = card.querySelector('.clock-status-text');
-    var diffEl = card.querySelector('.clock-diff');
-    var TW_OFFSET_MIN = 8 * 60; // 台灣固定 UTC+8，沒有夏令時間
-    var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    var WEEK_ZH = { Sun: '週日', Mon: '週一', Tue: '週二', Wed: '週三', Thu: '週四', Fri: '週五', Sat: '週六' };
-    var fmt = new Intl.DateTimeFormat('en-US', {
-      timeZone: 'Asia/Taipei', hourCycle: 'h23',
-      weekday: 'short', month: 'numeric', day: 'numeric',
-      hour: '2-digit', minute: '2-digit', second: '2-digit'
-    });
-
-    // 依台灣時間決定狀態；想改作息或文字就改這裡
-    // 回傳 [狀態, 英文, 中文]；狀態：active = 綠點（會閃）、break = 橘點、asleep = 灰點
-    function statusFor(h, weekday) {
-      var weekend = (weekday === 'Sat' || weekday === 'Sun');
-      if (h >= 2 && h < 8) return ['asleep', 'Probably asleep. I’ll reply in the morning.', '應該在睡覺，早上會回覆。'];
-      if (weekend) {
-        if (h < 2)  return ['active', 'Late-night weekend coding', '週末深夜寫程式中'];
-        if (h < 10) return ['asleep', 'Weekend morning, still waking up', '週末早上，還在慢慢醒來'];
-        return ['break', 'Weekend. Replies may be a bit slower.', '週末，回覆可能會慢一點。'];
-      }
-      if (h < 2)  return ['active', 'Night-owl mode: reading papers', '夜貓模式：讀論文中'];
-      if (h < 9)  return ['break', 'Starting the day', '準備開始新的一天'];
-      if (h < 12) return ['active', 'Probably in the lab', '應該在實驗室'];
-      if (h < 13) return ['break', 'Lunch break', '午餐時間'];
-      if (h < 18) return ['active', 'Probably in the lab', '應該在實驗室'];
-      if (h < 19) return ['break', 'Dinner break', '晚餐時間'];
-      return ['active', 'Evening: coding and reading papers', '晚上：寫程式、讀論文'];
-    }
-
-    function diffText(zh) {
-      var visitor = -new Date().getTimezoneOffset();
-      var d = TW_OFFSET_MIN - visitor;
-      if (d === 0) return zh ? '和你在同一個時區' : 'Same time zone as you';
-      var abs = Math.abs(d), h = Math.floor(abs / 60), m = abs % 60;
-      var num = h + (m ? '.' + Math.round(m / 6) : '');
-      if (zh) return (d > 0 ? '比你快 ' : '比你慢 ') + num + ' 小時';
-      return num + (h === 1 && !m ? ' hour' : ' hours') + (d > 0 ? ' ahead of you' : ' behind you');
-    }
-
-    function tick() {
-      var zh = root.getAttribute('data-lang') === 'zh';
-      var p = {};
-      fmt.formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
-      var h = parseInt(p.hour, 10) % 24;
-      hmEl.textContent = (h < 10 ? '0' + h : h) + ':' + p.minute;
-      sEl.textContent = ':' + p.second;
-      dateEl.textContent = zh
-        ? p.month + ' 月 ' + p.day + ' 日（' + WEEK_ZH[p.weekday] + '）· 台灣新竹（UTC+8）'
-        : p.weekday + ', ' + MONTHS[parseInt(p.month, 10) - 1] + ' ' + p.day + ' · Hsinchu, Taiwan (UTC+8)';
-      var st = statusFor(h, p.weekday);
-      card.setAttribute('data-state', st[0]);
-      statusEl.textContent = zh ? st[2] : st[1];
-      diffEl.textContent = diffText(zh);
-    }
-
-    tick();
-    setInterval(tick, 1000);
-    document.addEventListener('langchange', tick);
-  })();
-</script>
