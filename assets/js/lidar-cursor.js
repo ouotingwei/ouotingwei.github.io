@@ -27,9 +27,7 @@
 
   // 會被當成「障礙物」的元素；圓角會自動從 CSS 的 border-radius 讀取
   var OBSTACLES = '.card, .feature, .feature-media, .tile, .tile-media, .news, ' +
-                  '.btn, .icon-btn, .pill, .hero-photo, .globalnav-inner, .tl-logo, .loc-panel';
-  // 滑鼠在這些區域裡時，游標光達暫停（例如定位模擬有自己的光達）
-  var PAUSE_OVER = '.loc-stage';
+                  '.btn, .icon-btn, .pill, .hero-photo, .globalnav-inner, .tl-logo';
 
   /* ---------- 狀態 ---------- */
   var root = document.documentElement;
@@ -328,11 +326,6 @@
 
   /* ---------- 事件 ---------- */
   window.addEventListener('mousemove', function (e) {
-    if (e.target && e.target.closest && e.target.closest(PAUSE_OVER)) {
-      mouseX = -1;                             // 交給該區塊自己的光達，游標光達淡出
-      mouseY = -1;
-      return;
-    }
     mouseX = e.clientX;
     mouseY = e.clientY;
     lastMove = performance.now();
